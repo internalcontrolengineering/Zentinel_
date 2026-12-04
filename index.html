@@ -520,7 +520,7 @@
                 id="introTextInput"
                 type="text"
                 maxlength="80"
-                placeholder="Ej. Vigilancia discreta"
+                placeholder="Intro"
                 class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700/80 text-xs text-slate-100 focus:outline-none focus:border-emerald-500"
               />
             </div>
@@ -760,16 +760,6 @@
   </div>
 
   <script>
-    /**
-     * =========================================================================
-     * Zentinel — Vigilancia Facial Discreta
-     * - Pantalla negra en espera; únicamente el engrane en esquina inferior derecha.
-     * - Ojos estilo búho con iris de color único por persona y emoción por cercanía.
-     * - Único destino obligatorio: carpeta real del equipo con permiso readwrite.
-     * - Detección facial real (face-api TinyFaceDetector + supresión de duplicados)
-     *   para evitar múltiples pares de ojos cuando una persona se acerca mucho.
-     * =========================================================================
-     */
 
     const DB_NAME = 'ZentinelDiskHandlesDB';
     const DB_VERSION = 1;
@@ -792,7 +782,7 @@
 
     const DEFAULT_ZENTINEL_CONFIG = {
       appName: 'Zentinel',
-      introText: 'Vigilancia discreta activa',
+      introText: 'Intro',
       introLogoLight: null,
       introLogoDark: null,
       introLogoSize: 120,
@@ -2140,6 +2130,37 @@
     dom.intervalMinutesInput.addEventListener('change', updateCustomIntervalFromInputs);
     dom.intervalSecondsInput.addEventListener('change', updateCustomIntervalFromInputs);
     dom.chooseDiskFolderBtn.addEventListener('click', handleChooseDiskFolder);
+
+    // ------------------------- Pantalla Completa con Doble Clic -------------------------
+    async function toggleFullscreenOnDoubleClick(event) {
+      // Ignorar doble clics sobre controles interactivos, formularios o modales abiertos
+      if (
+        event.target &&
+        event.target.closest('button, input, select, textarea, label, [role="switch"], #settingsModal')
+      ) {
+        return;
+      }
+
+      try {
+        if (!document.fullscreenElement) {
+          if (document.documentElement && typeof document.documentElement.requestFullscreen === 'function') {
+            await document.documentElement.requestFullscreen();
+          }
+        } else if (typeof document.exitFullscreen === 'function') {
+          await document.exitFullscreen();
+        }
+      } catch {
+        // Ignorar errores si el navegador o el contexto bloquean pantalla completa
+      }
+    }
+
+    document.addEventListener('dblclick', toggleFullscreenOnDoubleClick);
+
+    document.addEventListener('fullscreenchange', () => {
+      if (state.wakeLockEnabled && document.visibilityState === 'visible') {
+        enableWakeLock();
+      }
+    });
 
     // ------------------------- Inicialización -------------------------
     window.addEventListener('DOMContentLoaded', async () => {
