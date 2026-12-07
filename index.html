@@ -189,7 +189,6 @@
         transform 1.5s ease-in-out;
     }
 
-    /* Vibración sutil cuando la persona está muy cerca (enojo) */
     @keyframes angryMicroShake {
       0%, 100% { transform: translate(-50%, -50%) scale(1.06) rotate(0deg); }
       25% { transform: translate(calc(-50% - 1.5px), calc(-50% + 1px)) scale(1.06) rotate(-0.6deg); }
@@ -202,7 +201,6 @@
       filter: drop-shadow(0 0 22px rgba(239, 68, 68, 0.42));
     }
 
-    /* Globo ocular estilo búho */
     .owl-eye {
       position: relative;
       width: clamp(74px, 10vw, 114px);
@@ -223,7 +221,6 @@
         0 0 30px rgba(239, 68, 68, 0.48);
     }
 
-    /* Grupo móvil de iris + pupila + brillo */
     .owl-iris-group {
       position: absolute;
       top: 50%;
@@ -247,7 +244,6 @@
       justify-content: center;
     }
 
-    /* Pupila azul marino profundo */
     .owl-pupil {
       position: relative;
       width: 58%;
@@ -265,7 +261,6 @@
       transform: scale(0.72);
     }
 
-    /* Destello especular en cuña blanca (inspirado en imagen de referencia) */
     .owl-catchlight {
       position: absolute;
       top: -10%;
@@ -279,7 +274,6 @@
       pointer-events: none;
     }
 
-    /* Párpados superior e inferior para despertar, dormir y expresar enojo */
     .owl-lid-top,
     .owl-lid-bottom {
       position: absolute;
@@ -298,7 +292,6 @@
       height: 62%;
       border-bottom: 2px solid rgba(30, 41, 59, 0.65);
       transform-origin: center bottom;
-      /* Cerrado por defecto al aparecer */
       transform: translateY(0%) rotate(0deg);
     }
 
@@ -310,7 +303,6 @@
       transform: translateY(0%);
     }
 
-    /* Estado despierto en calma */
     .eye-pair-wrapper.is-awake .owl-lid-top {
       transform: translateY(-96%) rotate(0deg);
     }
@@ -319,7 +311,6 @@
       transform: translateY(96%);
     }
 
-    /* Parpadeo natural rápido */
     .eye-pair-wrapper.is-blinking .owl-lid-top {
       transform: translateY(-4%) rotate(0deg) !important;
       transition-duration: 0.11s !important;
@@ -330,7 +321,6 @@
       transition-duration: 0.11s !important;
     }
 
-    /* Estado Alerta (distancia media): párpados ligeramente entrecerrados */
     .eye-pair-wrapper.is-awake.is-alert .owl-lid-top.left-lid {
       transform: translateY(-68%) rotate(8deg);
     }
@@ -341,7 +331,6 @@
       transform: translateY(76%);
     }
 
-    /* Estado Enojado / Protector (muy cerca): ceño en V pronunciado */
     .eye-pair-wrapper.is-awake.is-angry .owl-lid-top.left-lid {
       transform: translateY(-46%) rotate(19deg);
       border-bottom-color: rgba(239, 68, 68, 0.55);
@@ -354,7 +343,6 @@
       transform: translateY(64%);
     }
 
-    /* Estado Durmiendo (cierre lento antes de desaparecer) */
     .eye-pair-wrapper.is-sleeping .owl-lid-top {
       transform: translateY(0%) rotate(0deg) !important;
       transition-duration: 1.15s !important;
@@ -364,7 +352,6 @@
       transition-duration: 1.15s !important;
     }
 
-    /* Interruptor tipo píldora bien contenido */
     .pill-switch {
       position: relative;
       width: 44px;
@@ -432,7 +419,6 @@
   </style>
 </head>
 <body>
-  <!-- Intro estilo Messenger -->
   <div id="introOverlay" aria-hidden="true">
     <div class="intro-content" id="introContent">
       <img id="introLogo" class="intro-logo" alt="Logo de Zentinel" />
@@ -441,15 +427,12 @@
     <div id="introAppName" class="intro-appname"></div>
   </div>
 
-  <!-- Escenario completamente negro en reposo; solo muestra los ojos cuando detecta rostros -->
   <main id="eyesContainer" class="fixed inset-0 bg-black overflow-hidden"></main>
 
-  <!-- Elementos ocultos de captura y análisis -->
   <video id="cameraVideo" class="hidden" playsinline muted></video>
   <canvas id="detectionCanvas" class="hidden"></canvas>
   <canvas id="captureCanvas" class="hidden"></canvas>
 
-  <!-- Botón discreto de configuración en esquina inferior derecha -->
   <button
     id="openSettingsBtn"
     type="button"
@@ -463,13 +446,11 @@
     </svg>
   </button>
 
-  <!-- Modal compacto y elegante de Configuración -->
   <div
     id="settingsModal"
     class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4"
   >
     <div class="w-full max-w-[440px] max-h-[90vh] overflow-y-auto rounded-2xl bg-slate-950/95 border border-slate-800/90 shadow-2xl p-5 space-y-4">
-      <!-- Encabezado -->
       <div class="flex items-center justify-between border-b border-slate-800/80 pb-3">
         <div>
           <h2 id="settingsHeaderTitle" class="text-sm font-semibold tracking-wide text-slate-100">Zentinel</h2>
@@ -495,7 +476,6 @@
         </div>
       </div>
 
-      <!-- Sección: Intro y Marca (persistida en localStorage) -->
       <div class="space-y-2.5">
         <div class="flex items-center justify-between">
           <span class="block text-[11px] font-medium uppercase tracking-wider text-slate-500">Intro y Marca</span>
@@ -627,11 +607,9 @@
         </div>
       </div>
 
-      <!-- Sección: Permisos y Control -->
       <div class="space-y-2.5">
         <span class="block text-[11px] font-medium uppercase tracking-wider text-slate-500">Habilitar / Deshabilitar Permisos</span>
 
-        <!-- 1. Permiso de Cámara -->
         <div class="flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl bg-slate-900/75 border border-slate-800/80">
           <div class="min-w-0">
             <span class="block text-xs font-medium text-slate-200">Permiso de Cámara</span>
@@ -648,7 +626,6 @@
           </button>
         </div>
 
-        <!-- 2. Permiso de Escritura en Carpeta -->
         <div class="flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl bg-slate-900/75 border border-slate-800/80">
           <div class="min-w-0">
             <span class="block text-xs font-medium text-slate-200">Permiso de Escritura en Carpeta</span>
@@ -665,7 +642,6 @@
           </button>
         </div>
 
-        <!-- 3. Permiso de Pantalla Activa (Wake Lock) -->
         <div class="flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl bg-slate-900/75 border border-slate-800/80">
           <div class="min-w-0">
             <span class="block text-xs font-medium text-slate-200">Permiso de Pantalla Activa</span>
@@ -682,7 +658,6 @@
           </button>
         </div>
 
-        <!-- 4. Permiso de Detección Facial IA -->
         <div class="flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl bg-slate-900/75 border border-slate-800/80">
           <div class="min-w-0">
             <span class="block text-xs font-medium text-slate-200">Permiso de Detección Facial IA</span>
@@ -700,11 +675,9 @@
         </div>
       </div>
 
-      <!-- Sección: Intervalo y Carpeta Obligatoria -->
       <div class="space-y-2.5">
         <span class="block text-[11px] font-medium uppercase tracking-wider text-slate-500">Captura silenciosa obligatoria</span>
 
-        <!-- Intervalo personalizado en Minutos y Segundos -->
         <div class="flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl bg-slate-900/75 border border-slate-800/80">
           <span class="text-xs font-medium text-slate-200">Frecuencia de foto</span>
           <div class="flex items-center gap-1.5">
@@ -733,7 +706,6 @@
           </div>
         </div>
 
-        <!-- Único destino obligatorio: Carpeta real del equipo -->
         <div class="p-3.5 rounded-xl bg-slate-900/75 border border-slate-800/80 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
             <div class="min-w-0">
@@ -760,13 +732,11 @@
   </div>
 
   <script>
-
     const DB_NAME = 'ZentinelDiskHandlesDB';
     const DB_VERSION = 1;
     const STORE_META = 'meta';
     const FACE_API_MODEL_URL = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api/model/';
 
-    // Paleta vibrante para diferenciar cada persona detectada
     const IRIS_PALETTE = [
       { name: 'Ámbar Dorado',   light: '#fde047', main: '#fbbf24', dark: '#d97706', glow: 'rgba(251, 191, 36, 0.30)' },
       { name: 'Esmeralda',      light: '#6ee7b7', main: '#10b981', dark: '#047857', glow: 'rgba(16, 185, 129, 0.30)' },
@@ -793,7 +763,6 @@
       theme: 'dark',
     };
 
-    // ------------------------- Almacenamiento de preferencias -------------------------
     const memoryPrefs = {};
     function safeGetPref(key, fallback) {
       try {
@@ -840,13 +809,8 @@
       try {
         window.localStorage.setItem(ZENTINEL_CONFIG_KEY, JSON.stringify(clean));
       } catch {
-        // Si el logo en base64 supera cuota de localStorage, reintentar con mayor compresión
-        if (clean.introLogoLight && clean.introLogoLight.length > 250000) {
-          clean.introLogoLight = null;
-        }
-        if (clean.introLogoDark && clean.introLogoDark.length > 250000) {
-          clean.introLogoDark = null;
-        }
+        if (clean.introLogoLight && clean.introLogoLight.length > 250000) clean.introLogoLight = null;
+        if (clean.introLogoDark && clean.introLogoDark.length > 250000) clean.introLogoDark = null;
         try {
           window.localStorage.setItem(ZENTINEL_CONFIG_KEY, JSON.stringify(clean));
         } catch {}
@@ -952,7 +916,6 @@
       const introText = (zentinelConfig.introText || '').trim();
       const appName = (zentinelConfig.appName || '').trim();
 
-      // Si no hay logo, texto ni nombre configurado, ocultar intro de inmediato
       if (!activeLogo && !introText && !appName) {
         overlay.classList.remove('is-fading');
         overlay.classList.add('is-hidden');
@@ -1033,7 +996,6 @@
       introTimers.push(introEndId);
     }
 
-    // ------------------------- Estado Global -------------------------
     const state = {
       cameraEnabled: false,
       wakeLockEnabled: false,
@@ -1052,12 +1014,12 @@
       nativeDetector: null,
       detectTimer: null,
       captureTimer: null,
+      isCapturingPhoto: false,
       trackedPersons: [],
       dirHandle: null,
       db: null,
     };
 
-    // ------------------------- Referencias DOM -------------------------
     const dom = {
       introOverlay: document.getElementById('introOverlay'),
       introContent: document.getElementById('introContent'),
@@ -1117,7 +1079,6 @@
       settingsFeedbackMsg: document.getElementById('settingsFeedbackMsg'),
     };
 
-    // ------------------------- IndexedDB solo para persistir el Handle de Carpeta -------------------------
     function openDatabase() {
       return new Promise((resolve) => {
         try {
@@ -1167,24 +1128,22 @@
       });
     }
 
-    // ------------------------- Permisos: Wake Lock y Carpeta -------------------------
     async function enableWakeLock() {
+      state.wakeLockEnabled = true;
+      safeSetPref('zentinel_wakeLock', 'true');
       try {
-        if ('wakeLock' in navigator) {
+        if ('wakeLock' in navigator && document.visibilityState === 'visible') {
+          if (state.wakeLockSentinel) {
+            try { await state.wakeLockSentinel.release(); } catch {}
+          }
           state.wakeLockSentinel = await navigator.wakeLock.request('screen');
-          state.wakeLockEnabled = true;
-          safeSetPref('zentinel_wakeLock', 'true');
           state.wakeLockSentinel.addEventListener('release', () => {
             if (state.wakeLockEnabled && document.visibilityState === 'visible') {
               enableWakeLock();
             }
           });
-        } else {
-          state.wakeLockEnabled = true;
-          safeSetPref('zentinel_wakeLock', 'true');
         }
       } catch {
-        state.wakeLockEnabled = false;
         setSettingsFeedback('El navegador no permitió activar el bloqueo de suspensión.');
       }
       syncSettingsUI();
@@ -1202,9 +1161,18 @@
       syncSettingsUI();
     }
 
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible' && state.wakeLockEnabled) {
-        enableWakeLock();
+    document.addEventListener('visibilitychange', async () => {
+      if (document.visibilityState === 'visible') {
+        if (state.wakeLockEnabled) {
+          await enableWakeLock();
+        }
+        if (state.dirHandle && safeGetPref('zentinel_storageAuthorized', 'false') === 'true') {
+          const granted = await queryDiskPermission(false);
+          if (granted) {
+            state.storageAuthorized = true;
+            syncSettingsUI();
+          }
+        }
       }
     });
 
@@ -1212,11 +1180,11 @@
       return Boolean(state.dirHandle && state.storageAuthorized);
     }
 
-    async function verifyDiskPermission(requestIfNeeded = false) {
+    async function queryDiskPermission(requestIfNeeded = false) {
       if (!state.dirHandle) return false;
       try {
         let perm = await state.dirHandle.queryPermission({ mode: 'readwrite' });
-        if (perm !== 'granted' && requestIfNeeded) {
+        if (perm !== 'granted' && requestIfNeeded && typeof state.dirHandle.requestPermission === 'function') {
           perm = await state.dirHandle.requestPermission({ mode: 'readwrite' });
         }
         return perm === 'granted';
@@ -1225,7 +1193,6 @@
       }
     }
 
-    // ------------------------- Sincronización de UI -------------------------
     function setSwitchVisual(btn, active) {
       btn.setAttribute('aria-checked', active ? 'true' : 'false');
       btn.classList.toggle('is-on', Boolean(active));
@@ -1234,35 +1201,35 @@
     function syncSettingsUI() {
       const ready = isDestinationReady();
 
-      // 1. Permiso de Cámara
       setSwitchVisual(dom.cameraToggleBtn, state.cameraEnabled);
       dom.cameraToggleBtn.classList.toggle('opacity-45', !ready && !state.cameraEnabled);
 
       if (state.cameraEnabled) {
         dom.cameraStatusSub.textContent = 'Habilitado — vigilando rostros';
         dom.cameraStatusSub.className = 'block text-[11px] text-emerald-400 truncate';
-      } else if (!ready) {
+      } else if (!state.dirHandle) {
         dom.cameraStatusSub.textContent = 'Bloqueado — selecciona carpeta primero';
+        dom.cameraStatusSub.className = 'block text-[11px] text-amber-300/90 truncate';
+      } else if (!state.storageAuthorized) {
+        dom.cameraStatusSub.textContent = 'Bloqueado — habilita escritura en carpeta';
         dom.cameraStatusSub.className = 'block text-[11px] text-amber-300/90 truncate';
       } else {
         dom.cameraStatusSub.textContent = 'Deshabilitado — listo para activar';
         dom.cameraStatusSub.className = 'block text-[11px] text-slate-400 truncate';
       }
 
-      // 2. Permiso de Escritura en Carpeta
       setSwitchVisual(dom.storagePermToggleBtn, state.storageAuthorized);
       if (state.storageAuthorized && state.dirHandle) {
         dom.storagePermStatusSub.textContent = 'Habilitado — escritura directa permitida';
         dom.storagePermStatusSub.className = 'block text-[11px] text-emerald-400 truncate';
       } else if (state.dirHandle) {
-        dom.storagePermStatusSub.textContent = 'Deshabilitado — requiere autorización';
+        dom.storagePermStatusSub.textContent = 'Deshabilitado — pulsa para autorizar';
         dom.storagePermStatusSub.className = 'block text-[11px] text-amber-300/90 truncate';
       } else {
         dom.storagePermStatusSub.textContent = 'Deshabilitado — sin carpeta elegida';
         dom.storagePermStatusSub.className = 'block text-[11px] text-slate-400 truncate';
       }
 
-      // 3. Permiso de Pantalla Activa
       setSwitchVisual(dom.wakeLockToggleBtn, state.wakeLockEnabled);
       dom.wakeLockStatusSub.textContent = state.wakeLockEnabled
         ? 'Habilitado — pantalla no se suspende'
@@ -1271,7 +1238,6 @@
         ? 'block text-[11px] text-emerald-400 truncate'
         : 'block text-[11px] text-slate-400 truncate';
 
-      // 4. Permiso de Detección Facial IA
       setSwitchVisual(dom.hwDetectorToggleBtn, state.aiDetectorEnabled);
       dom.hwDetectorStatusSub.textContent = state.aiDetectorEnabled
         ? state.faceApiReady
@@ -1282,7 +1248,6 @@
         ? 'block text-[11px] text-emerald-400 truncate'
         : 'block text-[11px] text-slate-400 truncate';
 
-      // Carpeta de destino
       if (state.dirHandle) {
         dom.folderStatusLabel.textContent = `📁 ${state.dirHandle.name}`;
         dom.folderStatusLabel.className = 'block text-[11px] text-slate-200 truncate mt-0.5';
@@ -1299,7 +1264,6 @@
         dom.diskPermBadge.className = 'shrink-0 px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-300 text-[11px] font-medium';
       }
 
-      // Estado superior del modal
       const activePeople = state.trackedPersons.filter((p) => !p.sleeping).length;
       const modeText = !ready
         ? 'Sin carpeta'
@@ -1323,11 +1287,9 @@
       }
     }
 
-    // ------------------------- Motor de Detección Facial Real -------------------------
     async function initFaceDetector() {
       if (!state.aiDetectorEnabled) return;
 
-      // 1. Intentar cargar TinyFaceDetector de face-api (detección facial real por CNN)
       if (window.faceapi && !state.faceApiReady && !state.faceApiLoading) {
         state.faceApiLoading = true;
         try {
@@ -1341,7 +1303,6 @@
         }
       }
 
-      // 2. Respaldo con FaceDetector nativo del navegador si existe
       if (!state.faceApiReady && 'FaceDetector' in window && !state.nativeDetector) {
         try {
           state.nativeDetector = new window.FaceDetector({
@@ -1355,10 +1316,6 @@
       }
     }
 
-    /**
-     * Filtra detecciones superpuestas o demasiado cercanas entre sí para garantizar
-     * que un único rostro cercano nunca genere múltiples pares de ojos.
-     */
     function deduplicateFaceDetections(rawFaces) {
       if (rawFaces.length <= 1) return rawFaces;
       const sorted = rawFaces.slice().sort((a, b) => b.area - a.area);
@@ -1367,7 +1324,6 @@
       for (const cand of sorted) {
         let isDuplicate = false;
         for (const kept of accepted) {
-          // Calcular intersección sobre unión (IoU) y distancia entre centros
           const x1 = Math.max(cand.left, kept.left);
           const y1 = Math.max(cand.top, kept.top);
           const x2 = Math.min(cand.right, kept.right);
@@ -1393,10 +1349,6 @@
       return accepted.slice(0, 5);
     }
 
-    /**
-     * Respaldo de óvalo facial único cuando el modelo CNN aún no termina de descargar
-     * o está offline: agrupa toda la región facial contigua en un solo rostro por persona.
-     */
     function detectFallbackFacialOvals() {
       const vw = dom.video.videoWidth;
       const vh = dom.video.videoHeight;
@@ -1459,7 +1411,6 @@
           if (cy < minY) minY = cy;
           if (cy > maxY) maxY = cy;
 
-          // Vecindad 8-conectada para no dividir el rostro por cejas, ojos o boca
           for (let dy = -1; dy <= 1; dy++) {
             for (let dx = -1; dx <= 1; dx++) {
               if (dx === 0 && dy === 0) continue;
@@ -1479,7 +1430,6 @@
         const heightNorm = (maxY - minY + 1) / H;
         const aspect = heightNorm / Math.max(0.01, widthNorm);
 
-        // Solo aceptar proporciones compatibles con un rostro humano
         if (count >= 36 && widthNorm >= 0.11 && aspect >= 0.65 && aspect <= 2.2) {
           const left = 1 - (maxX + 1) / W;
           const right = 1 - minX / W;
@@ -1511,7 +1461,6 @@
       const vw = dom.video.videoWidth || 640;
       const vh = dom.video.videoHeight || 480;
 
-      // 1. Modelo neuronal TinyFaceDetector (alta precisión incluso muy cerca)
       if (state.faceApiReady && window.faceapi) {
         try {
           const options = new window.faceapi.TinyFaceDetectorOptions({
@@ -1541,12 +1490,9 @@
             };
           });
           return deduplicateFaceDetections(mapped);
-        } catch {
-          // Continuar con respaldo
-        }
+        } catch {}
       }
 
-      // 2. FaceDetector nativo del navegador
       if (state.useNativeFaceDetector && state.nativeDetector) {
         try {
           const faces = await state.nativeDetector.detect(dom.video);
@@ -1577,11 +1523,9 @@
         }
       }
 
-      // 3. Respaldo de óvalo facial unificado
       return detectFallbackFacialOvals();
     }
 
-    // ------------------------- Renderizado y Animación de Ojos -------------------------
     function createEyePairElement(palette) {
       const wrapper = document.createElement('div');
       wrapper.className = 'eye-pair-wrapper';
@@ -1617,7 +1561,6 @@
       const el = person.element;
       if (!el) return;
 
-      // Posición en pantalla con distribución limpia si hay varias personas
       const spreadOffset = total > 1 ? (index - (total - 1) / 2) * 0.06 : 0;
       const clampedX = Math.max(0.14, Math.min(0.86, person.xNorm + spreadOffset));
       const clampedY = Math.max(0.22, Math.min(0.78, person.yNorm));
@@ -1625,7 +1568,6 @@
       el.style.left = `${(clampedX * 100).toFixed(1)}%`;
       el.style.top = `${(clampedY * 100).toFixed(1)}%`;
 
-      // Seguimiento del iris hacia la posición de la persona
       const lookX = (person.xNorm - 0.5) * 28;
       const lookY = (person.yNorm - 0.5) * 24;
       const irisGroups = el.querySelectorAll('.owl-iris-group');
@@ -1633,7 +1575,6 @@
         iris.style.transform = `translate(calc(-50% + ${lookX.toFixed(1)}px), calc(-50% + ${lookY.toFixed(1)}px))`;
       });
 
-      // Emoción según cercanía: Calma (<0.30) -> Alerta (0.30 - 0.54) -> Enojado (>0.54)
       el.classList.remove('is-alert', 'is-angry');
       if (person.proximity >= 0.54) {
         el.classList.add('is-angry');
@@ -1660,7 +1601,6 @@
       const matchedIds = new Set();
 
       detections.forEach((det) => {
-        // Radio amplio de coincidencia para evitar crear un nuevo par de ojos si te mueves rápido o te acercas
         let bestPerson = null;
         let bestDist = 0.42;
         for (const p of state.trackedPersons) {
@@ -1708,7 +1648,6 @@
           state.trackedPersons.push(newPerson);
           matchedIds.add(newPerson.id);
 
-          // Despertar abriendo los párpados suavemente
           requestAnimationFrame(() => {
             requestAnimationFrame(() => {
               if (newPerson.element) newPerson.element.classList.add('is-awake');
@@ -1718,7 +1657,6 @@
         }
       });
 
-      // Dormir lentamente y remover personas que ya se alejaron
       state.trackedPersons = state.trackedPersons.filter((p) => {
         if (!matchedIds.has(p.id) && now - p.lastSeen > MISSING_GRACE_MS) {
           if (!p.sleeping) {
@@ -1752,31 +1690,42 @@
       state.trackedPersons = [];
     }
 
-    // ------------------------- Control de Cámara y Bucle de Vigilancia -------------------------
-    async function enableCamera() {
-      setSettingsFeedback('');
+    async function enableCamera({ silentAuto = false } = {}) {
+      if (!silentAuto) setSettingsFeedback('');
 
-      if (!isDestinationReady()) {
+      if (!state.dirHandle) {
         state.cameraEnabled = false;
+        safeSetPref('zentinel_cameraEnabled', 'false');
         syncSettingsUI();
-        setSettingsFeedback('Debes elegir una carpeta del equipo y conceder permiso de escritura primero.');
-        openSettingsModal();
+        if (!silentAuto) {
+          setSettingsFeedback('Debes elegir una carpeta del equipo primero.');
+          openSettingsModal();
+        }
         return;
       }
 
-      const ok = await verifyDiskPermission(true);
-      if (!ok) {
+      const granted = await queryDiskPermission(!silentAuto);
+      if (granted) {
+        state.storageAuthorized = true;
+        safeSetPref('zentinel_storageAuthorized', 'true');
+      } else if (!silentAuto) {
         state.storageAuthorized = false;
+        safeSetPref('zentinel_storageAuthorized', 'false');
         state.cameraEnabled = false;
+        safeSetPref('zentinel_cameraEnabled', 'false');
         syncSettingsUI();
         setSettingsFeedback('Permiso de escritura en carpeta denegado. Autorízalo para activar la cámara.');
         openSettingsModal();
+        return;
+      } else if (!isDestinationReady()) {
+        state.cameraEnabled = false;
+        syncSettingsUI();
         return;
       }
 
       try {
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-          setSettingsFeedback('Este navegador no permite acceder a la cámara.');
+          if (!silentAuto) setSettingsFeedback('Este navegador no permite acceder a la cámara.');
           return;
         }
 
@@ -1798,9 +1747,11 @@
         startSilentCaptureLoop();
       } catch {
         state.cameraEnabled = false;
-        safeSetPref('zentinel_cameraEnabled', 'false');
+        if (!silentAuto) safeSetPref('zentinel_cameraEnabled', 'false');
         syncSettingsUI();
-        setSettingsFeedback('No se pudo activar la cámara. Revisa los permisos del navegador.');
+        if (!silentAuto) {
+          setSettingsFeedback('No se pudo activar la cámara. Revisa los permisos del navegador.');
+        }
       }
     }
 
@@ -1830,55 +1781,104 @@
       }, FACE_POLL_MS);
     }
 
-    // ------------------------- Captura 100% Silenciosa -------------------------
+    // ------------------------- Captura 100% Silenciosa e Íntegra -------------------------
     function formatCaptureFileName() {
       const d = new Date();
       const pad = (n) => String(n).padStart(2, '0');
+      const ms = String(d.getMilliseconds()).padStart(3, '0');
       return `zentinel_${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}_${pad(
         d.getHours()
-      )}-${pad(d.getMinutes())}-${pad(d.getSeconds())}.jpg`;
+      )}-${pad(d.getMinutes())}-${pad(d.getSeconds())}_${ms}.jpg`;
+    }
+
+    async function captureFrameToValidJpegBlob(videoEl) {
+      if (!videoEl || videoEl.readyState < 2) return null;
+      const vw = videoEl.videoWidth;
+      const vh = videoEl.videoHeight;
+      if (!vw || !vh) return null;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = vw;
+      canvas.height = vh;
+      const ctx = canvas.getContext('2d', { alpha: false });
+      if (!ctx) return null;
+
+      ctx.drawImage(videoEl, 0, 0, vw, vh);
+
+      // Verificar que el frame dibujado no esté completamente negro/vacío
+      const sample = ctx.getImageData(0, 0, Math.min(32, vw), Math.min(24, vh)).data;
+      let nonZero = 0;
+      for (let i = 0; i < sample.length; i += 16) {
+        if (sample[i] > 2 || sample[i + 1] > 2 || sample[i + 2] > 2) {
+          nonZero++;
+          if (nonZero >= 4) break;
+        }
+      }
+      if (nonZero < 4) return null;
+
+      const blob = await new Promise((resolve) => {
+        canvas.toBlob((b) => resolve(b), 'image/jpeg', 0.9);
+      });
+
+      if (!blob || blob.size < 1024 || blob.type !== 'image/jpeg') return null;
+
+      // Validar cabecera JPEG (SOI: FF D8) y cierre (EOI: FF D9) para descartar codificaciones corruptas
+      const bytes = new Uint8Array(await blob.arrayBuffer());
+      if (bytes.length < 4) return null;
+      const hasSoi = bytes[0] === 0xff && bytes[1] === 0xd8;
+      const hasEoi = bytes[bytes.length - 2] === 0xff && bytes[bytes.length - 1] === 0xd9;
+      if (!hasSoi || !hasEoi) return null;
+
+      return new Blob([bytes], { type: 'image/jpeg' });
     }
 
     async function performSilentCapture() {
+      if (state.isCapturingPhoto) return;
       if (!state.cameraEnabled || !state.stream || dom.video.readyState < 2) return;
-      if (!isDestinationReady()) {
+      if (!state.dirHandle) {
         disableCamera();
-        setSettingsFeedback('Carpeta no autorizada. Vigilancia detenida.');
+        setSettingsFeedback('Carpeta no seleccionada. Vigilancia detenida.');
         openSettingsModal();
         return;
       }
 
+      state.isCapturingPhoto = true;
       try {
-        const vw = dom.video.videoWidth || 640;
-        const vh = dom.video.videoHeight || 480;
-        const canvas = dom.captureCanvas;
-        canvas.width = vw;
-        canvas.height = vh;
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(dom.video, 0, 0, vw, vh);
-
-        const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.88));
-        if (!blob) return;
-
-        const fileName = formatCaptureFileName();
-        const perm = await state.dirHandle.queryPermission({ mode: 'readwrite' });
-        if (perm !== 'granted') {
+        const perm = await queryDiskPermission(false);
+        if (!perm) {
           state.storageAuthorized = false;
-          disableCamera();
-          setSettingsFeedback('Permiso de escritura revocado. Vuelve a autorizar la carpeta.');
-          openSettingsModal();
+          syncSettingsUI();
           return;
         }
+        state.storageAuthorized = true;
 
+        const validBlob = await captureFrameToValidJpegBlob(dom.video);
+        if (!validBlob) return;
+
+        const buffer = await validBlob.arrayBuffer();
+        if (!buffer || buffer.byteLength < 1024) return;
+
+        const fileName = formatCaptureFileName();
         const fileHandle = await state.dirHandle.getFileHandle(fileName, { create: true });
-        const writable = await fileHandle.createWritable();
-        await writable.write(blob);
-        await writable.close();
+        const writable = await fileHandle.createWritable({ keepExistingData: false });
+        try {
+          await writable.write({ type: 'write', position: 0, data: buffer });
+          await writable.close();
+        } catch (writeErr) {
+          try { await writable.abort(); } catch {}
+          throw writeErr;
+        }
+
+        // Verificar que el archivo escrito en disco tenga tamaño válido
+        const writtenFile = await fileHandle.getFile();
+        if (!writtenFile || writtenFile.size < 1024) return;
 
         state.captureCount += 1;
         syncSettingsUI();
       } catch {
         // Silencioso sin interrumpir la pantalla
+      } finally {
+        state.isCapturingPhoto = false;
       }
     }
 
@@ -1893,7 +1893,6 @@
       }, state.captureIntervalMs);
     }
 
-    // ------------------------- Único Destino Obligatorio: Carpeta del Equipo -------------------------
     async function handleChooseDiskFolder() {
       setSettingsFeedback('');
       if (typeof window.showDirectoryPicker !== 'function') {
@@ -1908,6 +1907,7 @@
         const granted = await handle.requestPermission({ mode: 'readwrite' });
         state.dirHandle = handle;
         state.storageAuthorized = granted === 'granted';
+        safeSetPref('zentinel_storageAuthorized', state.storageAuthorized ? 'true' : 'false');
         await idbPutMeta('dirHandle', handle);
 
         if (!state.storageAuthorized) {
@@ -1925,6 +1925,7 @@
       setSettingsFeedback('');
       if (state.storageAuthorized) {
         state.storageAuthorized = false;
+        safeSetPref('zentinel_storageAuthorized', 'false');
         if (state.cameraEnabled) {
           disableCamera();
           setSettingsFeedback('Permiso de escritura deshabilitado. La cámara se detuvo.');
@@ -1938,8 +1939,9 @@
         return;
       }
 
-      const ok = await verifyDiskPermission(true);
+      const ok = await queryDiskPermission(true);
       state.storageAuthorized = ok;
+      safeSetPref('zentinel_storageAuthorized', ok ? 'true' : 'false');
       if (!ok) {
         setSettingsFeedback('Permiso de escritura denegado. Vuelve a elegir la carpeta.');
       }
@@ -1955,7 +1957,6 @@
       if (Number.isNaN(secs) || secs < 0) secs = 0;
       if (secs > 59) secs = 59;
 
-      // Garantizar al menos 1 segundo total
       if (mins === 0 && secs < 1) {
         secs = 1;
       }
@@ -1975,8 +1976,14 @@
       }
     }
 
-    // ------------------------- Eventos UI -------------------------
-    function openSettingsModal() {
+    async function openSettingsModal() {
+      if (state.dirHandle) {
+        const granted = await queryDiskPermission(false);
+        if (granted) {
+          state.storageAuthorized = true;
+          safeSetPref('zentinel_storageAuthorized', 'true');
+        }
+      }
       syncSettingsUI();
       dom.settingsModal.classList.remove('hidden');
       dom.settingsModal.classList.add('flex');
@@ -2104,16 +2111,16 @@
       });
     }
 
-    dom.cameraToggleBtn.addEventListener('click', () => {
+    dom.cameraToggleBtn.addEventListener('click', async () => {
       if (state.cameraEnabled) disableCamera();
-      else enableCamera();
+      else await enableCamera({ silentAuto: false });
     });
 
     dom.storagePermToggleBtn.addEventListener('click', handleStoragePermToggle);
 
-    dom.wakeLockToggleBtn.addEventListener('click', () => {
-      if (state.wakeLockEnabled) disableWakeLock();
-      else enableWakeLock();
+    dom.wakeLockToggleBtn.addEventListener('click', async () => {
+      if (state.wakeLockEnabled) await disableWakeLock();
+      else await enableWakeLock();
     });
 
     dom.hwDetectorToggleBtn.addEventListener('click', async () => {
@@ -2131,9 +2138,7 @@
     dom.intervalSecondsInput.addEventListener('change', updateCustomIntervalFromInputs);
     dom.chooseDiskFolderBtn.addEventListener('click', handleChooseDiskFolder);
 
-    // ------------------------- Pantalla Completa con Doble Clic -------------------------
     async function toggleFullscreenOnDoubleClick(event) {
-      // Ignorar doble clics sobre controles interactivos, formularios o modales abiertos
       if (
         event.target &&
         event.target.closest('button, input, select, textarea, label, [role="switch"], #settingsModal')
@@ -2149,20 +2154,17 @@
         } else if (typeof document.exitFullscreen === 'function') {
           await document.exitFullscreen();
         }
-      } catch {
-        // Ignorar errores si el navegador o el contexto bloquean pantalla completa
-      }
+      } catch {}
     }
 
     document.addEventListener('dblclick', toggleFullscreenOnDoubleClick);
 
-    document.addEventListener('fullscreenchange', () => {
+    document.addEventListener('fullscreenchange', async () => {
       if (state.wakeLockEnabled && document.visibilityState === 'visible') {
-        enableWakeLock();
+        await enableWakeLock();
       }
     });
 
-    // ------------------------- Inicialización -------------------------
     window.addEventListener('DOMContentLoaded', async () => {
       applyBrandingStylesAndInputs();
       runMessengerIntro();
@@ -2172,7 +2174,9 @@
       const handle = await idbGetMeta('dirHandle');
       if (handle) {
         state.dirHandle = handle;
-        state.storageAuthorized = await verifyDiskPermission(false);
+        const permGranted = await queryDiskPermission(false);
+        const prefStorage = safeGetPref('zentinel_storageAuthorized', 'false') === 'true';
+        state.storageAuthorized = permGranted || prefStorage;
       }
 
       const savedMins = parseInt(safeGetPref('zentinel_captureMinutes', '0'), 10);
@@ -2181,15 +2185,15 @@
       dom.intervalSecondsInput.value = String(Number.isNaN(savedSecs) ? 10 : Math.max(0, savedSecs));
       updateCustomIntervalFromInputs();
 
-      state.aiDetectorEnabled = safeGetPref('zentinel_aiDetector', 'true') === 'true';
+      state.aiDetectorEnabled = safeGetPref('zentinel_aiDetector', 'true') !== 'false';
       syncSettingsUI();
 
       if (safeGetPref('zentinel_wakeLock', 'false') === 'true') {
         await enableWakeLock();
       }
 
-      if (safeGetPref('zentinel_cameraEnabled', 'false') === 'true' && isDestinationReady()) {
-        await enableCamera();
+      if (safeGetPref('zentinel_cameraEnabled', 'false') === 'true' && state.dirHandle) {
+        await enableCamera({ silentAuto: true });
       }
     });
   </script>
