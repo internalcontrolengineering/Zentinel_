@@ -158,198 +158,94 @@
       transform: rotate(35deg) scale(1.06);
     }
 
-    /* Contenedor de pares de ojos */
+    /* Contenedor simétrico de pares de ojos */
     .eye-pair-wrapper {
+      --eye-fill: #ffffff;
+      --eye-glow-rgb: 255, 255, 255;
+      --eye-glow-alpha: 0.45;
+      --eye-angle: 12deg;
+      --eye-squint-y: 1;
+      --eye-scale: 1;
+
       position: absolute;
-      transform: translate(-50%, -50%) scale(0.84);
+      transform: translate(-50%, -50%) scale(calc(0.85 * var(--eye-scale)));
       opacity: 0;
       pointer-events: none;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: clamp(14px, 2.2vw, 26px);
+      gap: clamp(32px, 5vw, 64px);
+      filter: drop-shadow(0 0 14px rgba(var(--eye-glow-rgb), var(--eye-glow-alpha)));
       transition:
-        left 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-        top 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-        filter 0.4s ease;
+        left 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+        top 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.15s linear;
     }
 
     .eye-pair-wrapper.is-awake {
       opacity: 1;
-      transform: translate(-50%, -50%) scale(1);
+      transform: translate(-50%, -50%) scale(var(--eye-scale));
     }
 
     .eye-pair-wrapper.is-sleeping {
       opacity: 0;
-      transform: translate(-50%, -50%) scale(0.82);
+      transform: translate(-50%, -50%) scale(calc(0.82 * var(--eye-scale)));
       transition:
-        opacity 1.5s ease-in-out,
-        transform 1.5s ease-in-out;
+        opacity 1.3s ease-in-out,
+        transform 1.3s ease-in-out;
     }
 
-    @keyframes angryMicroShake {
-      0%, 100% { transform: translate(-50%, -50%) scale(1.06) rotate(0deg); }
-      25% { transform: translate(calc(-50% - 1.5px), calc(-50% + 1px)) scale(1.06) rotate(-0.6deg); }
-      50% { transform: translate(calc(-50% + 1.5px), calc(-50% - 1px)) scale(1.06) rotate(0.6deg); }
-      75% { transform: translate(calc(-50% - 1px), calc(-50% - 1px)) scale(1.06) rotate(-0.4deg); }
-    }
-
-    .eye-pair-wrapper.is-angry {
-      animation: angryMicroShake 0.28s infinite ease-in-out;
-      filter: drop-shadow(0 0 22px rgba(239, 68, 68, 0.42));
-    }
-
-    .owl-eye {
+    .eye-slot {
       position: relative;
-      width: clamp(74px, 10vw, 114px);
-      height: clamp(92px, 12.5vw, 142px);
-      border-radius: 50% 50% 48% 48% / 54% 54% 46% 46%;
-      background: radial-gradient(circle at 38% 32%, #ffffff 0%, #f1f5f9 78%, #cbd5e1 100%);
-      overflow: hidden;
-      box-shadow:
-        inset 0 -8px 16px rgba(15, 23, 42, 0.25),
-        0 0 26px var(--eye-glow, rgba(251, 191, 36, 0.22));
-      transition: box-shadow 0.4s ease;
-    }
-
-    .eye-pair-wrapper.is-angry .owl-eye {
-      background: radial-gradient(circle at 38% 32%, #fff1f2 0%, #ffe4e6 78%, #fecdd3 100%);
-      box-shadow:
-        inset 0 -8px 16px rgba(136, 19, 55, 0.35),
-        0 0 30px rgba(239, 68, 68, 0.48);
-    }
-
-    .owl-iris-group {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 68%;
-      height: 56%;
-      transform: translate(-50%, -50%);
-      border-radius: 50%;
-      background: radial-gradient(
-        circle at 42% 38%,
-        var(--iris-light, #fde047) 0%,
-        var(--iris-main, #fbbf24) 62%,
-        var(--iris-dark, #d97706) 100%
-      );
-      box-shadow:
-        inset 0 2px 6px rgba(255, 255, 255, 0.45),
-        0 2px 8px rgba(15, 23, 42, 0.35);
-      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+      width: clamp(96px, 13vw, 150px);
+      height: clamp(34px, 4.6vw, 54px);
       display: flex;
       align-items: center;
       justify-content: center;
+      transform-origin: center center;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .owl-pupil {
-      position: relative;
-      width: 58%;
-      height: 58%;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #1e3a8a 0%, #0f172a 75%, #020617 100%);
-      transition: transform 0.35s ease;
+    .eye-slot.is-left {
+      transform: rotate(var(--eye-angle)) scaleX(1) scaleY(var(--eye-squint-y));
     }
 
-    .eye-pair-wrapper.is-alert .owl-pupil {
-      transform: scale(0.86);
+    .eye-slot.is-right {
+      transform: rotate(calc(-1 * var(--eye-angle))) scaleX(-1) scaleY(var(--eye-squint-y));
     }
 
-    .eye-pair-wrapper.is-angry .owl-pupil {
-      transform: scale(0.72);
-    }
-
-    .owl-catchlight {
-      position: absolute;
-      top: -10%;
-      left: -8%;
-      width: 68%;
-      height: 68%;
-      background: #ffffff;
-      clip-path: polygon(12% 8%, 92% 24%, 34% 84%);
-      border-radius: 4px;
-      opacity: 0.96;
-      pointer-events: none;
-    }
-
-    .owl-lid-top,
-    .owl-lid-bottom {
-      position: absolute;
-      left: -18%;
-      width: 136%;
-      background: #020617;
-      z-index: 10;
-      pointer-events: none;
-      transition:
-        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-        border-radius 0.4s ease;
-    }
-
-    .owl-lid-top {
-      top: -6%;
-      height: 62%;
-      border-bottom: 2px solid rgba(30, 41, 59, 0.65);
-      transform-origin: center bottom;
-      transform: translateY(0%) rotate(0deg);
-    }
-
-    .owl-lid-bottom {
-      bottom: -6%;
-      height: 54%;
-      border-top: 2px solid rgba(30, 41, 59, 0.55);
-      transform-origin: center top;
-      transform: translateY(0%);
-    }
-
-    .eye-pair-wrapper.is-awake .owl-lid-top {
-      transform: translateY(-96%) rotate(0deg);
-    }
-
-    .eye-pair-wrapper.is-awake .owl-lid-bottom {
-      transform: translateY(96%);
-    }
-
-    .eye-pair-wrapper.is-blinking .owl-lid-top {
-      transform: translateY(-4%) rotate(0deg) !important;
+    .eye-pair-wrapper.is-blinking .eye-slot.is-left {
+      transform: rotate(var(--eye-angle)) scaleX(1) scaleY(0.04) !important;
       transition-duration: 0.11s !important;
     }
 
-    .eye-pair-wrapper.is-blinking .owl-lid-bottom {
-      transform: translateY(4%) !important;
+    .eye-pair-wrapper.is-blinking .eye-slot.is-right {
+      transform: rotate(calc(-1 * var(--eye-angle))) scaleX(-1) scaleY(0.04) !important;
       transition-duration: 0.11s !important;
     }
 
-    .eye-pair-wrapper.is-awake.is-alert .owl-lid-top.left-lid {
-      transform: translateY(-68%) rotate(8deg);
-    }
-    .eye-pair-wrapper.is-awake.is-alert .owl-lid-top.right-lid {
-      transform: translateY(-68%) rotate(-8deg);
-    }
-    .eye-pair-wrapper.is-awake.is-alert .owl-lid-bottom {
-      transform: translateY(76%);
+    .eye-pair-wrapper.is-sleeping .eye-slot.is-left {
+      transform: rotate(var(--eye-angle)) scaleX(1) scaleY(0.04) !important;
+      transition-duration: 1s !important;
     }
 
-    .eye-pair-wrapper.is-awake.is-angry .owl-lid-top.left-lid {
-      transform: translateY(-46%) rotate(19deg);
-      border-bottom-color: rgba(239, 68, 68, 0.55);
-    }
-    .eye-pair-wrapper.is-awake.is-angry .owl-lid-top.right-lid {
-      transform: translateY(-46%) rotate(-19deg);
-      border-bottom-color: rgba(239, 68, 68, 0.55);
-    }
-    .eye-pair-wrapper.is-awake.is-angry .owl-lid-bottom {
-      transform: translateY(64%);
+    .eye-pair-wrapper.is-sleeping .eye-slot.is-right {
+      transform: rotate(calc(-1 * var(--eye-angle))) scaleX(-1) scaleY(0.04) !important;
+      transition-duration: 1s !important;
     }
 
-    .eye-pair-wrapper.is-sleeping .owl-lid-top {
-      transform: translateY(0%) rotate(0deg) !important;
-      transition-duration: 1.15s !important;
+    .eye-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
     }
-    .eye-pair-wrapper.is-sleeping .owl-lid-bottom {
-      transform: translateY(0%) !important;
-      transition-duration: 1.15s !important;
+
+    .eye-path {
+      fill: var(--eye-fill);
+      transition: fill 0.14s linear, d 0.16s ease;
     }
 
     .pill-switch {
@@ -737,15 +633,6 @@
     const STORE_META = 'meta';
     const FACE_API_MODEL_URL = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api/model/';
 
-    const IRIS_PALETTE = [
-      { name: 'Ámbar Dorado',   light: '#fde047', main: '#fbbf24', dark: '#d97706', glow: 'rgba(251, 191, 36, 0.30)' },
-      { name: 'Esmeralda',      light: '#6ee7b7', main: '#10b981', dark: '#047857', glow: 'rgba(16, 185, 129, 0.30)' },
-      { name: 'Cian Eléctrico', light: '#7dd3fc', main: '#38bdf8', dark: '#0284c7', glow: 'rgba(56, 189, 248, 0.30)' },
-      { name: 'Amatista',       light: '#d8b4fe', main: '#a855f7', dark: '#7e22ce', glow: 'rgba(168, 85, 247, 0.30)' },
-      { name: 'Rosa Coral',     light: '#fda4af', main: '#fb7185', dark: '#e11d48', glow: 'rgba(251, 113, 133, 0.30)' },
-      { name: 'Mandarina',      light: '#fdba74', main: '#fb923c', dark: '#c2410c', glow: 'rgba(251, 146, 60, 0.30)' },
-    ];
-
     const FACE_POLL_MS = 160;
     const MISSING_GRACE_MS = 1400;
     const ZENTINEL_CONFIG_KEY = 'zentinel_config';
@@ -1006,7 +893,6 @@
       captureSeconds: 10,
       captureIntervalMs: 10000,
       captureCount: 0,
-      nextPaletteIndex: 0,
       stream: null,
       faceApiReady: false,
       faceApiLoading: false,
@@ -1526,61 +1412,71 @@
       return detectFallbackFacialOvals();
     }
 
-    function createEyePairElement(palette) {
+    // ------------------------- Ojos Simétricos (sin pestañas) + Gradiente Blanco a Rojo -------------------------
+    // Geometría simétrica: punta externa izquierda afilada, borde superior curvado hacia adentro y punta interna aguda
+    const SYMMETRIC_EYE_PATH_CALM = 'M 6 11 Q 54 14 114 33 Q 64 38 14 26 Q 7 19 6 11 Z';
+    const SYMMETRIC_EYE_PATH_ANNOYED = 'M 4 9 Q 56 17 116 38 Q 66 41 12 27 Q 6 18 4 9 Z';
+
+    function createEyePairElement() {
       const wrapper = document.createElement('div');
       wrapper.className = 'eye-pair-wrapper';
-      wrapper.style.setProperty('--iris-light', palette.light);
-      wrapper.style.setProperty('--iris-main', palette.main);
-      wrapper.style.setProperty('--iris-dark', palette.dark);
-      wrapper.style.setProperty('--eye-glow', palette.glow);
-
       wrapper.innerHTML = `
-        <div class="owl-eye">
-          <div class="owl-lid-top left-lid"></div>
-          <div class="owl-iris-group">
-            <div class="owl-pupil">
-              <div class="owl-catchlight"></div>
-            </div>
-          </div>
-          <div class="owl-lid-bottom"></div>
+        <div class="eye-slot is-left">
+          <svg class="eye-svg" viewBox="0 0 120 44" aria-hidden="true">
+            <path class="eye-path" d="${SYMMETRIC_EYE_PATH_CALM}"></path>
+          </svg>
         </div>
-        <div class="owl-eye">
-          <div class="owl-lid-top right-lid"></div>
-          <div class="owl-iris-group">
-            <div class="owl-pupil">
-              <div class="owl-catchlight"></div>
-            </div>
-          </div>
-          <div class="owl-lid-bottom"></div>
+        <div class="eye-slot is-right">
+          <svg class="eye-svg" viewBox="0 0 120 44" aria-hidden="true">
+            <path class="eye-path" d="${SYMMETRIC_EYE_PATH_CALM}"></path>
+          </svg>
         </div>
       `;
       return wrapper;
+    }
+
+    function clamp01(val) {
+      return Math.max(0, Math.min(1, val));
+    }
+
+    function lerp(a, b, t) {
+      return a + (b - a) * t;
     }
 
     function updatePersonEyeAppearance(person, index, total) {
       const el = person.element;
       if (!el) return;
 
-      const spreadOffset = total > 1 ? (index - (total - 1) / 2) * 0.06 : 0;
-      const clampedX = Math.max(0.14, Math.min(0.86, person.xNorm + spreadOffset));
+      const spreadOffset = total > 1 ? (index - (total - 1) / 2) * 0.08 : 0;
+      const clampedX = Math.max(0.16, Math.min(0.84, person.xNorm + spreadOffset));
       const clampedY = Math.max(0.22, Math.min(0.78, person.yNorm));
 
       el.style.left = `${(clampedX * 100).toFixed(1)}%`;
       el.style.top = `${(clampedY * 100).toFixed(1)}%`;
 
-      const lookX = (person.xNorm - 0.5) * 28;
-      const lookY = (person.yNorm - 0.5) * 24;
-      const irisGroups = el.querySelectorAll('.owl-iris-group');
-      irisGroups.forEach((iris) => {
-        iris.style.transform = `translate(calc(-50% + ${lookX.toFixed(1)}px), calc(-50% + ${lookY.toFixed(1)}px))`;
-      });
+      // Transición gradual de cercanía: 0 (lejos, blanco) -> 1 (cerca, rojo intenso y más molesto)
+      const angerT = clamp01((person.proximity - 0.12) / 0.56);
 
-      el.classList.remove('is-alert', 'is-angry');
-      if (person.proximity >= 0.54) {
-        el.classList.add('is-angry');
-      } else if (person.proximity >= 0.30) {
-        el.classList.add('is-alert');
-      }
+      const r = 255;
+      const g = Math.round(lerp(255, 22, angerT));
+      const b = Math.round(lerp(255, 22, angerT));
+
+      const angleDeg = lerp(10, 20, angerT).toFixed(1);
+      const squintY = lerp(1.0, 0.78, angerT).toFixed(3);
+      const eyeScale = lerp(0.95, 1.15, angerT).toFixed(3);
+      const glowAlpha = lerp(0.38, 0.85, angerT).toFixed(2);
+
+      el.style.setProperty('--eye-fill', `rgb(${r}, ${g}, ${b})`);
+      el.style.setProperty('--eye-glow-rgb', `${r}, ${g}, ${b}`);
+      el.style.setProperty('--eye-glow-alpha', glowAlpha);
+      el.style.setProperty('--eye-angle', `${angleDeg}deg`);
+      el.style.setProperty('--eye-squint-y', squintY);
+      el.style.setProperty('--eye-scale', eyeScale);
+
+      const dAttr = angerT >= 0.45 ? SYMMETRIC_EYE_PATH_ANNOYED : SYMMETRIC_EYE_PATH_CALM;
+      el.querySelectorAll('.eye-path').forEach((pathEl) => {
+        pathEl.setAttribute('d', dAttr);
+      });
     }
 
     function scheduleNaturalBlink(person) {
@@ -1616,7 +1512,7 @@
           matchedIds.add(bestPerson.id);
           bestPerson.xNorm = bestPerson.xNorm * 0.45 + det.xNorm * 0.55;
           bestPerson.yNorm = bestPerson.yNorm * 0.45 + det.yNorm * 0.55;
-          bestPerson.proximity = bestPerson.proximity * 0.5 + det.proximity * 0.5;
+          bestPerson.proximity = bestPerson.proximity * 0.45 + det.proximity * 0.55;
           bestPerson.lastSeen = now;
 
           if (bestPerson.sleeping) {
@@ -1628,9 +1524,7 @@
             scheduleNaturalBlink(bestPerson);
           }
         } else {
-          const palette = IRIS_PALETTE[state.nextPaletteIndex % IRIS_PALETTE.length];
-          state.nextPaletteIndex++;
-          const el = createEyePairElement(palette);
+          const el = createEyePairElement();
           dom.eyesContainer.appendChild(el);
 
           const newPerson = {
@@ -1638,7 +1532,6 @@
             xNorm: det.xNorm,
             yNorm: det.yNorm,
             proximity: det.proximity,
-            palette,
             lastSeen: now,
             sleeping: false,
             element: el,
@@ -1662,15 +1555,15 @@
           if (!p.sleeping) {
             p.sleeping = true;
             clearTimeout(p.blinkTimer);
-            p.element.classList.remove('is-awake', 'is-alert', 'is-angry');
+            p.element.classList.remove('is-awake');
             p.element.classList.add('is-sleeping');
             setTimeout(() => {
               if (p.element && p.element.parentNode) {
                 p.element.parentNode.removeChild(p.element);
               }
-            }, 1550);
+            }, 1450);
           }
-          return now - p.lastSeen <= MISSING_GRACE_MS + 1600;
+          return now - p.lastSeen <= MISSING_GRACE_MS + 1550;
         }
         return true;
       });
@@ -1781,7 +1674,6 @@
       }, FACE_POLL_MS);
     }
 
-    // ------------------------- Captura 100% Silenciosa e Íntegra -------------------------
     function formatCaptureFileName() {
       const d = new Date();
       const pad = (n) => String(n).padStart(2, '0');
@@ -1805,7 +1697,6 @@
 
       ctx.drawImage(videoEl, 0, 0, vw, vh);
 
-      // Verificar que el frame dibujado no esté completamente negro/vacío
       const sample = ctx.getImageData(0, 0, Math.min(32, vw), Math.min(24, vh)).data;
       let nonZero = 0;
       for (let i = 0; i < sample.length; i += 16) {
@@ -1822,7 +1713,6 @@
 
       if (!blob || blob.size < 1024 || blob.type !== 'image/jpeg') return null;
 
-      // Validar cabecera JPEG (SOI: FF D8) y cierre (EOI: FF D9) para descartar codificaciones corruptas
       const bytes = new Uint8Array(await blob.arrayBuffer());
       if (bytes.length < 4) return null;
       const hasSoi = bytes[0] === 0xff && bytes[1] === 0xd8;
@@ -1869,7 +1759,6 @@
           throw writeErr;
         }
 
-        // Verificar que el archivo escrito en disco tenga tamaño válido
         const writtenFile = await fileHandle.getFile();
         if (!writtenFile || writtenFile.size < 1024) return;
 
