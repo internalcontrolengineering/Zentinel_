@@ -1186,7 +1186,7 @@
       }
 
       if (state.writeBlockedByBrowser) {
-        dom.diskPermBadge.textContent = 'Pausada';
+        dom.diskPermBadge.textContent = 'Reautorizar';
         dom.diskPermBadge.className = 'shrink-0 px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 text-[11px] font-medium';
       } else if (ready) {
         dom.diskPermBadge.textContent = 'Autorizada';
@@ -1198,7 +1198,9 @@
 
       const activePeople = state.trackedPersons.filter((p) => !p.sleeping).length;
       const modeText = !ready
-        ? 'Sin carpeta'
+        ? state.dirHandle
+          ? 'Reautorizar carpeta'
+          : 'Sin carpeta'
         : !state.cameraEnabled
         ? 'En espera'
         : activePeople > 0
@@ -1674,18 +1676,16 @@
         state.storageAuthorized = true;
         state.writeBlockedByBrowser = false;
         safeSetPref('zentinel_storageAuthorized', 'true');
-      } else if (!silentAuto) {
+      } else {
         state.storageAuthorized = false;
-        safeSetPref('zentinel_storageAuthorized', 'false');
+        state.writeBlockedByBrowser = true;
         state.cameraEnabled = false;
-        safeSetPref('zentinel_cameraEnabled', 'false');
+        if (!silentAuto) safeSetPref('zentinel_cameraEnabled', 'false');
         syncSettingsUI();
-        setSettingsFeedback('Permiso de escritura en carpeta denegado. Autorízalo para activar la cámara.');
-        openSettingsModal();
-        return;
-      } else if (!isDestinationReady()) {
-        state.cameraEnabled = false;
-        syncSettingsUI();
+        if (!silentAuto) {
+          setSettingsFeedback('Permiso de escritura en carpeta denegado. Autorízalo para activar la cámara.');
+          openSettingsModal();
+        }
         return;
       }
 
@@ -1971,6 +1971,9 @@
           state.storageAuthorized = true;
           state.writeBlockedByBrowser = false;
           safeSetPref('zentinel_storageAuthorized', 'true');
+        } else {
+          state.storageAuthorized = false;
+          state.writeBlockedByBrowser = true;
         }
       }
       syncSettingsUI();
@@ -2164,8 +2167,9 @@
       if (handle) {
         state.dirHandle = handle;
         const permGranted = await queryDiskPermission(false);
-        const prefStorage = safeGetPref('zentinel_storageAuthorized', 'false') === 'true';
-        state.storageAuthorized = permGranted || prefStorage;
+        state.storageAuthorized = permGranted;
+        state.writeBlockedByBrowser = !permGranted;
+        safeSetPref('zentinel_storageAuthorized', permGranted ? 'true' : 'false');
       }
 
       const savedMins = parseInt(safeGetPref('zentinel_captureMinutes', '0'), 10);
@@ -2182,7 +2186,11 @@
       }
 
       if (safeGetPref('zentinel_cameraEnabled', 'false') === 'true' && state.dirHandle) {
-        await enableCamera({ silentAuto: true });
+        if (state.storageAuthorized) {
+          await enableCamera({ silentAuto: true });
+        } else {
+          setSettingsFeedback('Al recargar, el navegador requiere reautorizar escritura en carpeta para iniciar la cámara.');
+        }
       }
     });
   </script>
